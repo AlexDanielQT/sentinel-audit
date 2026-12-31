@@ -1,6 +1,6 @@
 # Contributing to Sentinel Audit
 
-Read the [development plan](docs/PLAN.md) and [architecture](docs/ARCHITECTURE.md)
+Read the [control catalog](docs/CONTROLS.md) and [architecture](docs/ARCHITECTURE.md)
 before changing the audit catalog, evidence collection, or report schema. Keep
 each change within the agreed scope. Review the diff before asking the project
 owner to approve a commit or publication. Keep `main` untouched during development.
