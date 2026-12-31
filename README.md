@@ -57,7 +57,7 @@ is omitted, `NW-001` and `NW-002` are `UNAVAILABLE`. They are
 | Kernel | Address-space randomization, kernel pointer and log access, link protections, and privileged core dumps. |
 | IPv4 | Forwarding, acceptance of ICMP redirects, and source routing. |
 
-See the [control catalog](docs/PLAN.md#proposed-local-controls) for specific
+See the [control catalog](docs/CONTROLS.md#local-controls) for specific
 policy thresholds and applicability.
 
 ## Reading results
