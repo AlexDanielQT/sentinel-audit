@@ -1,0 +1,81 @@
+{
+  "schema_version": 2,
+  "tool_version": "0.1.0",
+  "policy_version": "1",
+  "started_at": "2026-01-15T12:00:00Z",
+  "ended_at": "2026-01-15T12:00:01Z",
+  "results": [
+    {
+      "status": "NOT_APPLICABLE",
+      "reason": "ROLE_OUT_OF_SCOPE",
+      "evidence": [],
+      "coverage_gap": null,
+      "check_id": "NW-001",
+      "title": "IPv4 forwarding on a non-router",
+      "failure_severity": "MEDIUM",
+      "category": "IPv4",
+      "recommendation": "On a confirmed non-router, set net.ipv4.ip_forward to 0 in the audited network namespace. Review workloads that depend on forwarding.",
+      "coverage": "NOT_APPLICABLE",
+      "message": "The network role is out of scope."
+    },
+    {
+      "status": "NOT_APPLICABLE",
+      "reason": "ROLE_OUT_OF_SCOPE",
+      "evidence": [],
+      "coverage_gap": null,
+      "check_id": "NW-002",
+      "title": "IPv4 ICMP redirects on a non-router",
+      "failure_severity": "MEDIUM",
+      "category": "IPv4",
+      "recommendation": "On a confirmed non-router, set net.ipv4.conf.all.accept_redirects and accept_redirects on each current interface, including loopback, to 0.",
+      "coverage": "NOT_APPLICABLE",
+      "message": "The network role is out of scope."
+    },
+    {
+      "status": "PASS",
+      "reason": "POLICY_MET",
+      "evidence": [
+        {
+          "name": "evaluated_flags",
+          "value": 3
+        },
+        {
+          "name": "enabled_flags",
+          "value": 0
+        }
+      ],
+      "coverage_gap": null,
+      "check_id": "NW-003",
+      "title": "IPv4 source-routed packets",
+      "failure_severity": "MEDIUM",
+      "category": "IPv4",
+      "recommendation": "Set net.ipv4.conf.all.accept_source_route and accept_source_route on each current interface, including loopback, to 0.",
+      "coverage": "COMPLETE",
+      "message": "Evidence meets the policy."
+    }
+  ],
+  "catalog_size": 12,
+  "context": {
+    "evidence_source": "synthetic",
+    "network_role": "router"
+  },
+  "totals": {
+    "PASS": 1,
+    "FAIL": 0,
+    "UNAVAILABLE": 0,
+    "NOT_APPLICABLE": 2,
+    "ERROR": 0
+  },
+  "selected_count": 3,
+  "coverage_totals": {
+    "COMPLETE": 1,
+    "PARTIAL": 0,
+    "NONE": 0,
+    "NOT_APPLICABLE": 2
+  },
+  "failures_by_severity": {
+    "LOW": 0,
+    "MEDIUM": 0,
+    "HIGH": 0
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "schema_version": 2,
+  "tool_version": "0.1.0",
+  "policy_version": "1",
+  "started_at": "2026-01-15T12:00:00Z",
+  "ended_at": "2026-01-15T12:00:01Z",
+  "results": [
+    {
+      "status": "FAIL",
+      "reason": "POLICY_VIOLATION",
+      "evidence": [
+        {
+          "name": "evaluated_files",
+          "value": 1
+        },
+        {
+          "name": "violating_files",
+          "value": 1
+        }
+      ],
+      "coverage_gap": "PERMISSION_DENIED",
+      "check_id": "FS-001",
+      "title": "Root ownership of account metadata",
+      "failure_severity": "HIGH",
+      "category": "Filesystem",
+      "recommendation": "Ensure /etc/passwd and /etc/group are regular files owned by UID 0. Verify entry types before changing ownership and recover unexpected entries through your approved account-file recovery procedure.",
+      "coverage": "PARTIAL",
+      "message": "Evidence confirms a policy violation."
+    },
+    {
+      "status": "UNAVAILABLE",
+      "reason": "PERMISSION_DENIED",
+      "evidence": [
+        {
+          "name": "evaluated_files",
+          "value": 1
+        },
+        {
+          "name": "violating_files",
+          "value": 0
+        }
+      ],
+      "coverage_gap": "PERMISSION_DENIED",
+      "check_id": "FS-002",
+      "title": "Write permissions on account metadata",
+      "failure_severity": "HIGH",
+      "category": "Filesystem",
+      "recommendation": "After confirming /etc/passwd and /etc/group are regular files, remove group and other write permissions from both.",
+      "coverage": "PARTIAL",
+      "message": "Access to evidence was denied."
+    },
+    {
+      "status": "PASS",
+      "reason": "POLICY_MET",
+      "evidence": [
+        {
+          "name": "other_writable",
+          "value": true
+        },
+        {
+          "name": "sticky_bit",
+          "value": true
+        }
+      ],
+      "coverage_gap": null,
+      "check_id": "FS-003",
+      "title": "Sticky bit on a shared temporary directory",
+      "failure_severity": "MEDIUM",
+      "category": "Filesystem",
+      "recommendation": "Set the sticky bit on /tmp if it must remain writable by others. Review temporary storage requirements before changing write permissions.",
+      "coverage": "COMPLETE",
+      "message": "Evidence meets the policy."
+    },
+    {
+      "status": "PASS",
+      "reason": "POLICY_MET",
+      "evidence": [
+        {
+          "name": "value",
+          "value": 2
+        }
+      ],
+      "coverage_gap": null,
+      "check_id": "KR-001",
+      "title": "Address-space layout randomization",
+      "failure_severity": "MEDIUM",
+      "category": "Kernel",
+      "recommendation": "Set kernel.randomize_va_space to 2 to enable full address-space randomization.",
+      "coverage": "COMPLETE",
+      "message": "Evidence meets the policy."
+    },
+    {
+      "status": "PASS",
+      "reason": "POLICY_MET",
+      "evidence": [
+        {
+          "name": "value",
+          "value": 2
+        }
+      ],
+      "coverage_gap": null,
+      "check_id": "KR-002",
+      "title": "Kernel address visibility",
+      "failure_severity": "MEDIUM",
+      "category": "Kernel",
+      "recommendation": "Set kernel.kptr_restrict to 1 or 2 according to your diagnostic access policy.",
+      "coverage": "COMPLETE",
+      "message": "Evidence meets the policy."
+    },
+    {
+      "status": "FAIL",
+      "reason": "POLICY_VIOLATION",
+      "evidence": [
+        {
+          "name": "value",
+          "value": 0
+        }
+      ],
+      "coverage_gap": null,
+      "check_id": "KR-003",
+      "title": "Kernel log access",
+      "failure_severity": "MEDIUM",
+      "category": "Kernel",
+      "recommendation": "Set kernel.dmesg_restrict to 1 and review access for workflows that read the kernel log.",
+      "coverage": "COMPLETE",
+      "message": "Evidence confirms a policy violation."
+    },
+    {
+      "status": "PASS",
+      "reason": "POLICY_MET",
+      "evidence": [
+        {
+          "name": "value",
+          "value": 1
+        }
+      ],
+      "coverage_gap": null,
+      "check_id": "KR-004",
+      "title": "Protected hard links",
+      "failure_severity": "MEDIUM",
+      "category": "Kernel",
+      "recommendation": "Set fs.protected_hardlinks to 1 to restrict hard-link creation across ownership boundaries.",
+      "coverage": "COMPLETE",
+      "message": "Evidence meets the policy."
+    },
+    {
+      "status": "UNAVAILABLE",
+      "reason": "EVIDENCE_MISSING",
+      "evidence": [],
+      "coverage_gap": null,
+      "check_id": "KR-005",
+      "title": "Protected symbolic links",
+      "failure_severity": "MEDIUM",
+      "category": "Kernel",
+      "recommendation": "Set fs.protected_symlinks to 1 to restrict symlink following in shared writable directories.",
+      "coverage": "NONE",
+      "message": "Required evidence is missing."
+    },
+    {
+      "status": "PASS",
+      "reason": "POLICY_MET",
+      "evidence": [
+        {
+          "name": "value",
+          "value": 0
+        }
+      ],
+      "coverage_gap": null,
+      "check_id": "KR-006",
+      "title": "Core dumps from privileged processes",
+      "failure_severity": "HIGH",
+      "category": "Kernel",
+      "recommendation": "Set fs.suid_dumpable to 0. Review privileged-process debugging requirements before applying the change.",
+      "coverage": "COMPLETE",
+      "message": "Evidence meets the policy."
+    },
+    {
+      "status": "PASS",
+      "reason": "POLICY_MET",
+      "evidence": [
+        {
+          "name": "value",
+          "value": 0
+        }
+      ],
+      "coverage_gap": null,
+      "check_id": "NW-001",
+      "title": "IPv4 forwarding on a non-router",
+      "failure_severity": "MEDIUM",
+      "category": "IPv4",
+      "recommendation": "On a confirmed non-router, set net.ipv4.ip_forward to 0 in the audited network namespace. Review workloads that depend on forwarding.",
+      "coverage": "COMPLETE",
+      "message": "Evidence meets the policy."
+    },
+    {
+      "status": "FAIL",
+      "reason": "POLICY_VIOLATION",
+      "evidence": [
+        {
+          "name": "evaluated_flags",
+          "value": 2
+        },
+        {
+          "name": "enabled_flags",
+          "value": 1
+        }
+      ],
+      "coverage_gap": "PERMISSION_DENIED",
+      "check_id": "NW-002",
+      "title": "IPv4 ICMP redirects on a non-router",
+      "failure_severity": "MEDIUM",
+      "category": "IPv4",
+      "recommendation": "On a confirmed non-router, set net.ipv4.conf.all.accept_redirects and accept_redirects on each current interface, including loopback, to 0.",
+      "coverage": "PARTIAL",
+      "message": "Evidence confirms a policy violation."
+    },
+    {
+      "status": "PASS",
+      "reason": "POLICY_MET",
+      "evidence": [
+        {
+          "name": "evaluated_flags",
+          "value": 3
+        },
+        {
+          "name": "enabled_flags",
+          "value": 0
+        }
+      ],
+      "coverage_gap": null,
+      "check_id": "NW-003",
+      "title": "IPv4 source-routed packets",
+      "failure_severity": "MEDIUM",
+      "category": "IPv4",
+      "recommendation": "Set net.ipv4.conf.all.accept_source_route and accept_source_route on each current interface, including loopback, to 0.",
+      "coverage": "COMPLETE",
+      "message": "Evidence meets the policy."
+    }
+  ],
+  "catalog_size": 12,
+  "context": {
+    "evidence_source": "synthetic",
+    "network_role": "non-router"
+  },
+  "totals": {
+    "PASS": 7,
+    "FAIL": 3,
+    "UNAVAILABLE": 2,
+    "NOT_APPLICABLE": 0,
+    "ERROR": 0
+  },
+  "selected_count": 12,
+  "coverage_totals": {
+    "COMPLETE": 8,
+    "PARTIAL": 3,
+    "NONE": 1,
+    "NOT_APPLICABLE": 0
+  },
+  "failures_by_severity": {
+    "LOW": 0,
+    "MEDIUM": 2,
+    "HIGH": 1
+  }
+}

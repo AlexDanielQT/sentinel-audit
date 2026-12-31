@@ -1,0 +1,34 @@
+# Python caches, coverage, and build output
+__pycache__/
+*.py[oc]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.uv-cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Local environments
+.venv/
+.env
+.env.*
+!.env.example
+
+# Local audit output and private material
+/reports/
+/private/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local agent state and cloud credentials
+/.agents/
+/.codex/
+/.aws/

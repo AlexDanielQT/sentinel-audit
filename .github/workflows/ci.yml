@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Quality checks (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.12', '3.13']
+
+    env:
+      UV_PYTHON: ${{ matrix.python-version }}
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up uv and select Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.12'
+          python-version: ${{ matrix.python-version }}
+          require-checksums: true
+          enable-cache: false
+
+      - name: Sync locked dependencies
+        run: uv sync --locked
+
+      - name: Verify Python version
+        run: |
+          uv run --no-sync python - "${{ matrix.python-version }}" <<'PY'
+          import sys
+
+          expected = sys.argv[1]
+          actual = f"{sys.version_info.major}.{sys.version_info.minor}"
+          if actual != expected:
+              sys.exit(f"Expected Python {expected}, got {actual}")
+          print(f"Python {sys.version.split()[0]}")
+          PY
+
+      - name: Tests
+        run: uv run --no-sync pytest --cov=sentinel_audit --cov-report=term-missing
+
+      - name: Lint
+        run: uv run --no-sync ruff check src tests examples
+
+      - name: Type checking
+        run: uv run --no-sync mypy src examples
+
+      - name: Check synthetic reports
+        run: |
+          uv run --no-sync python examples/generate_reports.py --output-dir "$RUNNER_TEMP/reports"
+          diff -rq examples/reports "$RUNNER_TEMP/reports"
+
+      - name: Build wheel and source distribution
+        run: uv build

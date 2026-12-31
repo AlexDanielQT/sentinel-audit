@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-NnX8R3DBpydj2xCI52jCHooqVPThVJ1EQOJSFv3aS+4='; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel Audit report</title>
+  <style>:root {
+  color-scheme: light;
+  --ink: #16243b;
+  --muted: #465673;
+  --rule: #d9e1ed;
+  --paper: #f2f5fa;
+  font: 100%/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+.container { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.hero {
+  padding: clamp(1.75rem, 5vw, 3.25rem) 0 1.5rem;
+  background: #142440;
+  color: #fff;
+  border-bottom: .3rem solid #628fff;
+}
+.hero-title, .check-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+}
+h1, h2, h3, h4, p, dl, dd, ul { margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.65rem); letter-spacing: -.045em; line-height: 1.1; }
+h2 { margin-bottom: .85rem; font-size: 1.55rem; letter-spacing: -.02em; }
+h3 { font-size: 1.06rem; line-height: 1.35; }
+.subtitle { color: #cbd9f4; margin-top: .4rem; }
+.sample {
+  padding: .3rem .65rem;
+  border: 1px solid #8da8e0;
+  border-radius: .35rem;
+  background: #283f68;
+  font-size: .85rem;
+  font-weight: 650;
+}
+.context {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.5rem), 1fr));
+  gap: .75rem 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #4b5b78;
+}
+dt { font-size: .8rem; font-weight: 650; }
+.context dt, .window { color: #cbd9f4; }
+.context dd { font-size: .95rem; overflow-wrap: anywhere; }
+.window { margin-top: .9rem; font-size: .8rem; }
+time { display: inline-block; overflow-wrap: anywhere; }
+main { padding-top: 1.6rem; }
+.outcome-grid, .summary-grid, .checks { display: grid; gap: .8rem; }
+.outcome-grid {
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+.status-pass { --tone: #166344; --wash: #e7f6ee; }
+.status-fail { --tone: #a02735; --wash: #fcebec; }
+.status-unavailable { --tone: #794a11; --wash: #fff2da; }
+.status-not_applicable { --tone: #414d61; --wash: #e9eef5; }
+.status-error { --tone: #60408a; --wash: #f1eafa; }
+.outcome-grid li {
+  display: grid;
+  align-content: center;
+  min-height: 5.4rem;
+  padding: .55rem .8rem;
+  border-radius: .5rem;
+  border-top: .25rem solid var(--tone);
+  background: var(--wash);
+  color: var(--tone);
+}
+.outcome-grid strong { font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.outcome-grid span, .badge { font-size: .72rem; font-weight: 750; overflow-wrap: anywhere; }
+.summary-grid, .checks { grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); }
+.summary-grid { margin-top: .8rem; }
+.summary-grid section, .check {
+  min-width: 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--rule);
+  border-radius: .55rem;
+  background: #fff;
+}
+.counts { display: flex; flex-wrap: wrap; gap: .65rem 1.3rem; margin-top: .55rem; }
+.counts dt { color: var(--muted); }
+.counts dd { font-size: 1.1rem; font-weight: 700; }
+.category { margin-top: 1.85rem; }
+.category h2 { border-bottom: 1px solid var(--rule); padding-bottom: .35rem; }
+.check { display: flex; flex-direction: column; gap: .55rem; overflow-wrap: anywhere; }
+.check-id, .facts { font: .8rem/1.55 ui-monospace, monospace; }
+.check-id { color: #365788; font-weight: 700; }
+.badge { padding: .18rem .55rem; border-radius: 1rem; color: var(--tone); background: var(--wash); }
+.message, .details, .guidance { font-size: .9rem; }
+.message, .details dt, footer { color: var(--muted); }
+.details div { display: grid; grid-template-columns: minmax(7rem, 35%) minmax(0, 1fr); gap: .3rem; }
+.details div + div { border-top: 1px solid var(--rule); }
+.details div { padding-block: .35rem; }
+.facts { list-style: none; padding: 0; }
+.guidance { margin-top: auto; padding: .65rem .8rem; border-left: .2rem solid #628fff; background: #eef3fd; }
+.guidance h4 { font-size: .8rem; }
+footer { margin-top: 1.85rem; padding: .75rem 0 1.5rem; border-top: 1px solid var(--rule); font-size: .85rem; }
+@media (max-width: 25rem) {
+  .details div { grid-template-columns: 1fr; gap: 0; }
+}
+@media print {
+  .hero { background: #fff; color: var(--ink); }
+  .hero :is(dt, .subtitle, .window, .sample) { color: var(--ink); background: #fff; }
+  .check { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-title">
+        <h1>Sentinel Audit</h1>
+
+        <p class="sample">Synthetic demonstration</p>
+
+      </div>
+      <p class="subtitle">Linux security baseline report</p>
+      <dl class="context">
+        <div><dt>Catalog selection</dt><dd>3 of 12 checks</dd></div>
+        <div><dt>Evidence source</dt><dd>synthetic</dd></div>
+        <div><dt>Declared network role</dt><dd>router</dd></div>
+        <div><dt>Versions</dt><dd>Tool 0.1.0 · Policy 1 · Schema 2</dd></div>
+      </dl>
+      <p class="window">UTC window
+        <time datetime="2026-01-15T12:00:00Z">2026-01-15T12:00:00Z</time>
+        to <time datetime="2026-01-15T12:00:01Z">2026-01-15T12:00:01Z</time>
+      </p>
+    </div>
+  </header>
+  <main class="container">
+    <section aria-labelledby="outcomes">
+      <h2 id="outcomes">Check outcomes</h2>
+      <ul class="outcome-grid">
+
+        <li class="status-pass"><strong>1</strong><span>PASS</span></li>
+
+        <li class="status-fail"><strong>0</strong><span>FAIL</span></li>
+
+        <li class="status-unavailable"><strong>0</strong><span>UNAVAILABLE</span></li>
+
+        <li class="status-not_applicable"><strong>2</strong><span>NOT_APPLICABLE</span></li>
+
+        <li class="status-error"><strong>0</strong><span>ERROR</span></li>
+
+      </ul>
+      <div class="summary-grid">
+        <section aria-labelledby="coverage">
+          <h3 id="coverage">Evidence coverage</h3>
+          <dl class="counts">
+
+            <div><dt>COMPLETE</dt><dd>1</dd></div>
+
+            <div><dt>PARTIAL</dt><dd>0</dd></div>
+
+            <div><dt>NONE</dt><dd>0</dd></div>
+
+            <div><dt>NOT_APPLICABLE</dt><dd>2</dd></div>
+
+          </dl>
+        </section>
+        <section aria-labelledby="severity">
+          <h3 id="severity">Failures by severity</h3>
+          <dl class="counts">
+
+            <div><dt>LOW</dt><dd>0</dd></div>
+
+            <div><dt>MEDIUM</dt><dd>0</dd></div>
+
+            <div><dt>HIGH</dt><dd>0</dd></div>
+
+          </dl>
+        </section>
+      </div>
+    </section>
+
+
+    <section class="category" aria-labelledby="category-ipv4">
+      <h2 id="category-ipv4">IPv4</h2>
+      <div class="checks">
+
+        <article class="check" aria-labelledby="check-NW-001">
+          <header class="check-header">
+            <span class="check-id">NW-001</span>
+            <span class="badge status-not_applicable">NOT_APPLICABLE</span>
+          </header>
+          <h3 id="check-NW-001">IPv4 forwarding on a non-router</h3>
+          <p class="message">The network role is out of scope.</p>
+          <dl class="details">
+            <div><dt>Reason</dt><dd>ROLE_OUT_OF_SCOPE</dd></div>
+            <div><dt>Failure severity</dt><dd>MEDIUM</dd></div>
+            <div><dt>Evidence coverage</dt><dd>NOT_APPLICABLE</dd></div>
+            <div><dt>Evidence</dt><dd>
+None
+            </dd></div>
+          </dl>
+
+          <div class="guidance">
+            <h4>Policy guidance</h4>
+            <p>On a confirmed non-router, set net.ipv4.ip_forward to 0 in the audited network namespace. Review workloads that depend on forwarding.</p>
+          </div>
+
+        </article>
+
+        <article class="check" aria-labelledby="check-NW-002">
+          <header class="check-header">
+            <span class="check-id">NW-002</span>
+            <span class="badge status-not_applicable">NOT_APPLICABLE</span>
+          </header>
+          <h3 id="check-NW-002">IPv4 ICMP redirects on a non-router</h3>
+          <p class="message">The network role is out of scope.</p>
+          <dl class="details">
+            <div><dt>Reason</dt><dd>ROLE_OUT_OF_SCOPE</dd></div>
+            <div><dt>Failure severity</dt><dd>MEDIUM</dd></div>
+            <div><dt>Evidence coverage</dt><dd>NOT_APPLICABLE</dd></div>
+            <div><dt>Evidence</dt><dd>
+None
+            </dd></div>
+          </dl>
+
+          <div class="guidance">
+            <h4>Policy guidance</h4>
+            <p>On a confirmed non-router, set net.ipv4.conf.all.accept_redirects and accept_redirects on each current interface, including loopback, to 0.</p>
+          </div>
+
+        </article>
+
+        <article class="check" aria-labelledby="check-NW-003">
+          <header class="check-header">
+            <span class="check-id">NW-003</span>
+            <span class="badge status-pass">PASS</span>
+          </header>
+          <h3 id="check-NW-003">IPv4 source-routed packets</h3>
+          <p class="message">Evidence meets the policy.</p>
+          <dl class="details">
+            <div><dt>Reason</dt><dd>POLICY_MET</dd></div>
+            <div><dt>Failure severity</dt><dd>MEDIUM</dd></div>
+            <div><dt>Evidence coverage</dt><dd>COMPLETE</dd></div>
+            <div><dt>Evidence</dt><dd>
+
+              <ul class="facts">
+<li>evaluated_flags=3</li><li>enabled_flags=0</li>
+              </ul>
+
+            </dd></div>
+          </dl>
+
+          <div class="guidance">
+            <h4>Policy guidance</h4>
+            <p>Set net.ipv4.conf.all.accept_source_route and accept_source_route on each current interface, including loopback, to 0.</p>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+
+    <footer>
+      This report describes the selected baseline checks for the recorded audit window.
+      Review policy guidance with the system owner before applying changes.
+    </footer>
+  </main>
+</body>
+</html>

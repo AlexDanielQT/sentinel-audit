@@ -1,0 +1,117 @@
+Checks evaluated (12)
+Evidence source: synthetic
+Network role: non-router
+Tool 0.1.0 | Policy 1 | Report schema 2
+Audit window (UTC): 2026-01-15T12:00:00+00:00 to 2026-01-15T12:00:01+00:00
+Catalog selection: 12 / 12
+Status: PASS=7, FAIL=3, UNAVAILABLE=2, NOT_APPLICABLE=0, ERROR=0
+Evidence coverage: COMPLETE=8, PARTIAL=3, NONE=1, NOT_APPLICABLE=0
+Failures by severity: LOW=0, MEDIUM=2, HIGH=1
+
+FS-001  Root ownership of account metadata
+  Category: Filesystem
+  Status: FAIL (POLICY_VIOLATION)
+  Evidence confirms a policy violation.
+  Failure severity: HIGH
+  Evidence coverage: PARTIAL (PERMISSION_DENIED)
+  Evidence: evaluated_files=1, violating_files=1
+  Policy guidance: Ensure /etc/passwd and /etc/group are regular files owned by UID 0. Verify entry types before changing ownership and recover unexpected entries through your approved account-file recovery procedure.
+
+FS-002  Write permissions on account metadata
+  Category: Filesystem
+  Status: UNAVAILABLE (PERMISSION_DENIED)
+  Access to evidence was denied.
+  Failure severity: HIGH
+  Evidence coverage: PARTIAL (PERMISSION_DENIED)
+  Evidence: evaluated_files=1, violating_files=0
+  Policy guidance: After confirming /etc/passwd and /etc/group are regular files, remove group and other write permissions from both.
+
+FS-003  Sticky bit on a shared temporary directory
+  Category: Filesystem
+  Status: PASS (POLICY_MET)
+  Evidence meets the policy.
+  Failure severity: MEDIUM
+  Evidence coverage: COMPLETE
+  Evidence: other_writable=True, sticky_bit=True
+  Policy guidance: Set the sticky bit on /tmp if it must remain writable by others. Review temporary storage requirements before changing write permissions.
+
+KR-001  Address-space layout randomization
+  Category: Kernel
+  Status: PASS (POLICY_MET)
+  Evidence meets the policy.
+  Failure severity: MEDIUM
+  Evidence coverage: COMPLETE
+  Evidence: value=2
+  Policy guidance: Set kernel.randomize_va_space to 2 to enable full address-space randomization.
+
+KR-002  Kernel address visibility
+  Category: Kernel
+  Status: PASS (POLICY_MET)
+  Evidence meets the policy.
+  Failure severity: MEDIUM
+  Evidence coverage: COMPLETE
+  Evidence: value=2
+  Policy guidance: Set kernel.kptr_restrict to 1 or 2 according to your diagnostic access policy.
+
+KR-003  Kernel log access
+  Category: Kernel
+  Status: FAIL (POLICY_VIOLATION)
+  Evidence confirms a policy violation.
+  Failure severity: MEDIUM
+  Evidence coverage: COMPLETE
+  Evidence: value=0
+  Policy guidance: Set kernel.dmesg_restrict to 1 and review access for workflows that read the kernel log.
+
+KR-004  Protected hard links
+  Category: Kernel
+  Status: PASS (POLICY_MET)
+  Evidence meets the policy.
+  Failure severity: MEDIUM
+  Evidence coverage: COMPLETE
+  Evidence: value=1
+  Policy guidance: Set fs.protected_hardlinks to 1 to restrict hard-link creation across ownership boundaries.
+
+KR-005  Protected symbolic links
+  Category: Kernel
+  Status: UNAVAILABLE (EVIDENCE_MISSING)
+  Required evidence is missing.
+  Failure severity: MEDIUM
+  Evidence coverage: NONE
+  Evidence: None
+  Policy guidance: Set fs.protected_symlinks to 1 to restrict symlink following in shared writable directories.
+
+KR-006  Core dumps from privileged processes
+  Category: Kernel
+  Status: PASS (POLICY_MET)
+  Evidence meets the policy.
+  Failure severity: HIGH
+  Evidence coverage: COMPLETE
+  Evidence: value=0
+  Policy guidance: Set fs.suid_dumpable to 0. Review privileged-process debugging requirements before applying the change.
+
+NW-001  IPv4 forwarding on a non-router
+  Category: IPv4
+  Status: PASS (POLICY_MET)
+  Evidence meets the policy.
+  Failure severity: MEDIUM
+  Evidence coverage: COMPLETE
+  Evidence: value=0
+  Policy guidance: On a confirmed non-router, set net.ipv4.ip_forward to 0 in the audited network namespace. Review workloads that depend on forwarding.
+
+NW-002  IPv4 ICMP redirects on a non-router
+  Category: IPv4
+  Status: FAIL (POLICY_VIOLATION)
+  Evidence confirms a policy violation.
+  Failure severity: MEDIUM
+  Evidence coverage: PARTIAL (PERMISSION_DENIED)
+  Evidence: evaluated_flags=2, enabled_flags=1
+  Policy guidance: On a confirmed non-router, set net.ipv4.conf.all.accept_redirects and accept_redirects on each current interface, including loopback, to 0.
+
+NW-003  IPv4 source-routed packets
+  Category: IPv4
+  Status: PASS (POLICY_MET)
+  Evidence meets the policy.
+  Failure severity: MEDIUM
+  Evidence coverage: COMPLETE
+  Evidence: evaluated_flags=3, enabled_flags=0
+  Policy guidance: Set net.ipv4.conf.all.accept_source_route and accept_source_route on each current interface, including loopback, to 0.

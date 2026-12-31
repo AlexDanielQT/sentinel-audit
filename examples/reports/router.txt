@@ -1,0 +1,36 @@
+Checks evaluated (3)
+Evidence source: synthetic
+Network role: router
+Tool 0.1.0 | Policy 1 | Report schema 2
+Audit window (UTC): 2026-01-15T12:00:00+00:00 to 2026-01-15T12:00:01+00:00
+Catalog selection: 3 / 12
+Status: PASS=1, FAIL=0, UNAVAILABLE=0, NOT_APPLICABLE=2, ERROR=0
+Evidence coverage: COMPLETE=1, PARTIAL=0, NONE=0, NOT_APPLICABLE=2
+Failures by severity: LOW=0, MEDIUM=0, HIGH=0
+
+NW-001  IPv4 forwarding on a non-router
+  Category: IPv4
+  Status: NOT_APPLICABLE (ROLE_OUT_OF_SCOPE)
+  The network role is out of scope.
+  Failure severity: MEDIUM
+  Evidence coverage: NOT_APPLICABLE
+  Evidence: None
+  Policy guidance: On a confirmed non-router, set net.ipv4.ip_forward to 0 in the audited network namespace. Review workloads that depend on forwarding.
+
+NW-002  IPv4 ICMP redirects on a non-router
+  Category: IPv4
+  Status: NOT_APPLICABLE (ROLE_OUT_OF_SCOPE)
+  The network role is out of scope.
+  Failure severity: MEDIUM
+  Evidence coverage: NOT_APPLICABLE
+  Evidence: None
+  Policy guidance: On a confirmed non-router, set net.ipv4.conf.all.accept_redirects and accept_redirects on each current interface, including loopback, to 0.
+
+NW-003  IPv4 source-routed packets
+  Category: IPv4
+  Status: PASS (POLICY_MET)
+  Evidence meets the policy.
+  Failure severity: MEDIUM
+  Evidence coverage: COMPLETE
+  Evidence: evaluated_flags=3, enabled_flags=0
+  Policy guidance: Set net.ipv4.conf.all.accept_source_route and accept_source_route on each current interface, including loopback, to 0.

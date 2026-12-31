@@ -1,0 +1,33 @@
+[project]
+name = "sentinel-audit"
+version = "0.1.0"
+description = "Read-only auditing of local Linux filesystem, kernel, and IPv4 controls."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1.6",
+    "pydantic>=2.14.4",
+    "rich>=15.0.0",
+    "typer>=0.35.0",
+]
+
+[project.urls]
+Repository = "https://github.com/AlexDanielQT/sentinel-audit"
+Issues = "https://github.com/AlexDanielQT/sentinel-audit/issues"
+
+[project.scripts]
+sentinel-audit = "sentinel_audit:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
+]

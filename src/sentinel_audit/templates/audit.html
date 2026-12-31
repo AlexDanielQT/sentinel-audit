@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-{{ style_hash }}'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel Audit report</title>
+  <style>{{ stylesheet }}</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-title">
+        <h1>Sentinel Audit</h1>
+        {% if report.context.evidence_source == "synthetic" %}
+        <p class="sample">Synthetic demonstration</p>
+        {% endif %}
+      </div>
+      <p class="subtitle">Linux security baseline report</p>
+      <dl class="context">
+        <div><dt>Catalog selection</dt><dd>{{ report.selected_count }}{% if report.catalog_size is not none %} of {{ report.catalog_size }}{% endif %} checks</dd></div>
+        <div><dt>Evidence source</dt><dd>{{ report.context.evidence_source }}</dd></div>
+        <div><dt>Declared network role</dt><dd>{{ report.context.network_role or "Not specified" }}</dd></div>
+        <div><dt>Versions</dt><dd>Tool {{ report.tool_version }} · Policy {{ report.policy_version }} · Schema {{ report.schema_version }}</dd></div>
+      </dl>
+      <p class="window">UTC window
+        <time datetime="{{ report.started_at }}">{{ report.started_at }}</time>
+        to <time datetime="{{ report.ended_at }}">{{ report.ended_at }}</time>
+      </p>
+    </div>
+  </header>
+  <main class="container">
+    <section aria-labelledby="outcomes">
+      <h2 id="outcomes">Check outcomes</h2>
+      <ul class="outcome-grid">
+        {% for status, count in report.totals.items() %}
+        <li class="status-{{ status | lower }}"><strong>{{ count }}</strong><span>{{ status }}</span></li>
+        {% endfor %}
+      </ul>
+      <div class="summary-grid">
+        <section aria-labelledby="coverage">
+          <h3 id="coverage">Evidence coverage</h3>
+          <dl class="counts">
+            {% for coverage, count in report.coverage_totals.items() %}
+            <div><dt>{{ coverage }}</dt><dd>{{ count }}</dd></div>
+            {% endfor %}
+          </dl>
+        </section>
+        <section aria-labelledby="severity">
+          <h3 id="severity">Failures by severity</h3>
+          <dl class="counts">
+            {% for severity, count in report.failures_by_severity.items() %}
+            <div><dt>{{ severity }}</dt><dd>{{ count }}</dd></div>
+            {% endfor %}
+          </dl>
+        </section>
+      </div>
+    </section>
+
+    {% for category, results in categories.items() %}
+    <section class="category" aria-labelledby="category-{{ category | lower }}">
+      <h2 id="category-{{ category | lower }}">{{ category }}</h2>
+      <div class="checks">
+      {% for result in results %}
+        <article class="check" aria-labelledby="check-{{ result.check_id }}">
+          <header class="check-header">
+            <span class="check-id">{{ result.check_id }}</span>
+            <span class="badge status-{{ result.status | lower }}">{{ result.status }}</span>
+          </header>
+          <h3 id="check-{{ result.check_id }}">{{ result.title }}</h3>
+          <p class="message">{{ result.message }}</p>
+          <dl class="details">
+            <div><dt>Reason</dt><dd>{{ result.reason }}</dd></div>
+            <div><dt>Failure severity</dt><dd>{{ result.failure_severity }}</dd></div>
+            <div><dt>Evidence coverage</dt><dd>{{ result.coverage }}{% if result.coverage_gap %} ({{ result.coverage_gap }}){% endif %}</dd></div>
+            <div><dt>Evidence</dt><dd>
+              {% if result.evidence %}
+              <ul class="facts">
+                {% for fact in result.evidence %}<li>{{ fact.name }}={{ fact.value }}</li>{% endfor %}
+              </ul>
+              {% else %}None{% endif %}
+            </dd></div>
+          </dl>
+          {% if result.recommendation %}
+          <div class="guidance">
+            <h4>Policy guidance</h4>
+            <p>{{ result.recommendation }}</p>
+          </div>
+          {% endif %}
+        </article>
+      {% endfor %}
+      </div>
+    </section>
+    {% else %}
+    <p>No checks selected.</p>
+    {% endfor %}
+
+    <footer>
+      This report describes the selected baseline checks for the recorded audit window.
+      Review policy guidance with the system owner before applying changes.
+    </footer>
+  </main>
+</body>
+</html>
