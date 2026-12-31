@@ -1,6 +1,6 @@
 # Sentinel Audit architecture
 
-This document describes the first-release architecture. The [development plan](PLAN.md) defines the built-in control catalog and acceptance criteria.
+This document describes the first-release architecture. The [control catalog](CONTROLS.md) defines the built-in baseline controls.
 
 ## Package boundaries
 
